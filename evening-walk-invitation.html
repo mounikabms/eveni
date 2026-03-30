@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evening Walk Invitation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e, #fad0c4, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .invitation-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            font-size: 70px;
+            margin-bottom: 25px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(255, 107, 107, 0.4));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 {
+            color: #2d3436;
+            font-size: 26px;
+            margin-bottom: 8px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .greeting {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .message {
+            color: #636e72;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .time-highlight {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 16px;
+            display: inline-block;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 16px 45px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.35);
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 184, 148, 0.5);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ff7675 0%, #fd79a8 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 118, 117, 0.35);
+        }
+
+        .no-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 118, 117, 0.5);
+        }
+
+        .response-message {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #00b894;
+            display: none;
+        }
+
+        .decline-message {
+            color: #ff7675;
+        }
+
+        .translate-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .translate-btn span {
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .translate-btn .active {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+        }
+
+        .translate-btn .inactive {
+            color: #636e72;
+        }
+
+        .translate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 600px) {
+            .invitation-card {
+                padding: 35px 25px;
+                margin: 60px 15px 20px;
+                max-width: 100%;
+            }
+
+            .heart {
+                font-size: 50px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .greeting {
+                font-size: 26px;
+            }
+
+            .message {
+                font-size: 16px;
+            }
+
+            .time-highlight {
+                font-size: 18px;
+                padding: 14px 25px;
+            }
+
+            button {
+                padding: 14px 35px;
+                font-size: 16px;
+            }
+
+            .translate-btn {
+                top: 15px;
+                right: 15px;
+                padding: 10px 18px;
+                font-size: 12px;
+            }
+
+            .translate-btn span {
+                padding: 5px 10px;
+            }
+
+            .buttons {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .invitation-card {
+                padding: 30px 20px;
+            }
+
+            .heart {
+                font-size: 45px;
+            }
+
+            .greeting {
+                font-size: 24px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="translate-btn" onclick="toggleLanguage()">
+        <span id="langEN" class="active">English</span>
+        <span id="langTE" class="inactive">తెలుగు</span>
+    </div>
+    <div class="invitation-card">
+        <div class="heart">🌹</div>
+        <h1 id="dearText">Dear</h1>
+        <div class="greeting">Banagaram</div>
+        <div class="message" id="messageText">
+            Would you do me the honor of joining me for an evening walk today?
+        </div>
+        <div class="time-highlight" id="timeText">
+            🕐 4:30 PM
+        </div>
+        <div class="buttons">
+            <button class="yes-btn" id="yesBtn" onclick="handleResponse('yes')">YES</button>
+            <button class="no-btn" id="noBtn" onclick="handleResponse('no')">NO</button>
+        </div>
+        <div id="responseMessage" class="response-message"></div>
+    </div>
+
+    <script>
+        let isTelugu = false;
+
+        const translations = {
+            english: {
+                dear: 'Dear',
+                message: 'Would you do me the honor of joining me for an evening walk today?',
+                time: '🕐 4:30 PM',
+                yes: 'YES',
+                no: 'NO',
+                yesResponse: 'Yay! Can\'t wait to see you at 4:30 PM!',
+                noResponse: 'Aww, maybe another time then?'
+            },
+            telugu: {
+                dear: 'ప్రియమైన',
+                message: 'నేడు సాయంత్రం నడకకు నాతో కలిసి రావడం నాకు గౌరవంగా ఉంటుంది',
+                time: '🕐 సాయంత్రం 4:30',
+                yes: 'అవును',
+                no: 'కాదు',
+                yesResponse: 'అద్భుతం! 4:30 కి మిమ్మల్ని కలవడానికి ఎదురుచూస్తున్నాను!',
+                noResponse: 'అయ్యో, మరొక సారి చూద్దాం!'
+            }
+        };
+
+        function toggleLanguage() {
+            isTelugu = !isTelugu;
+            const lang = isTelugu ? 'telugu' : 'english';
+            const t = translations[lang];
+
+            document.getElementById('dearText').textContent = t.dear;
+            document.getElementById('messageText').textContent = t.message;
+            document.getElementById('timeText').textContent = t.time;
+            document.getElementById('yesBtn').textContent = t.yes;
+            document.getElementById('noBtn').textContent = t.no;
+
+            // Update language toggle UI
+            document.getElementById('langEN').className = isTelugu ? 'inactive' : 'active';
+            document.getElementById('langTE').className = isTelugu ? 'active' : 'inactive';
+
+            // Clear any existing response message
+            document.getElementById('responseMessage').style.display = 'none';
+        }
+
+        function handleResponse(answer) {
+            const messageEl = document.getElementById('responseMessage');
+            const lang = isTelugu ? 'telugu' : 'english';
+            messageEl.style.display = 'block';
+            
+            if (answer === 'yes') {
+                messageEl.textContent = translations[lang].yesResponse;
+                messageEl.className = 'response-message';
+                createConfetti();
+            } else {
+                messageEl.textContent = translations[lang].noResponse;
+                messageEl.className = 'response-message decline-message';
+            }
+        }
+
+        function createConfetti() {
+            const emojis = ['🌹', '✨', '🌸', '💫', '🌺', '⭐'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = (24 + Math.random() * 16) + 'px';
+                confetti.style.animation = `fall ${3 + Math.random() * 2}s linear forwards`;
+                confetti.style.zIndex = '1000';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
